@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MchTrack.Mobile.ReportsPage"
+             Title="Reports"
+             BackgroundColor="{StaticResource SurfaceLight}">
+
+    <Grid>
+        <ActivityIndicator x:Name="LoadingIndicator" IsRunning="True" Color="{StaticResource Primary}"
+                            HorizontalOptions="Center" VerticalOptions="Center" />
+
+        <ScrollView x:Name="ContentScrollView" IsVisible="False">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Stat cards -->
+                <Grid ColumnSpacing="12" RowSpacing="12" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+                    <Frame Grid.Row="0" Grid.Column="0" Style="{StaticResource ReportStatCard}" BackgroundColor="{StaticResource PrimaryLight}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label x:Name="NewMothersValueLabel" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            <Label Text="New Mothers" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label x:Name="NewMothersChangeLabel" FontSize="10" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Row="0" Grid.Column="1" Style="{StaticResource ReportStatCard}" BackgroundColor="#E5EEFC">
+                        <VerticalStackLayout Spacing="2">
+                            <Label x:Name="AncVisitsValueLabel" FontSize="24" FontAttributes="Bold" TextColor="#3B82F6" />
+                            <Label Text="ANC Visits" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label x:Name="AncVisitsChangeLabel" FontSize="10" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Row="1" Grid.Column="0" Style="{StaticResource ReportStatCard}" BackgroundColor="#E4F5EA">
+                        <VerticalStackLayout Spacing="2">
+                            <Label x:Name="ImmunizationsValueLabel" FontSize="24" FontAttributes="Bold" TextColor="#27AE60" />
+                            <Label Text="Immunizations" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label x:Name="ImmunizationsChangeLabel" FontSize="10" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Row="1" Grid.Column="1" Style="{StaticResource ReportStatCard}" BackgroundColor="#FCE9E9">
+                        <VerticalStackLayout Spacing="2">
+                            <Label x:Name="HighRiskValueLabel" FontSize="24" FontAttributes="Bold" TextColor="{StaticResource DangerRed}" />
+                            <Label Text="High Risk" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label x:Name="HighRiskChangeLabel" FontSize="10" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Attendance chart -->
+                <Frame Padding="16" CornerRadius="16" BackgroundColor="{StaticResource CardBackground}" HasShadow="True" BorderColor="Transparent">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="ANC Attendance" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        <GraphicsView x:Name="ChartView" HeightRequest="160" />
+                        <Grid x:Name="ChartLabelsRow" ColumnDefinitions="*,*,*,*" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Export -->
+                <Frame Padding="18" CornerRadius="16" BackgroundColor="{StaticResource CardBackground}" HasShadow="True" BorderColor="Transparent">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Defaulter List" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        <Label Text="All patients with missed appointments, with days overdue." FontSize="11" TextColor="{StaticResource TextMuted}" />
+                        <HorizontalStackLayout Spacing="10">
+                            <Button x:Name="PdfButton" Text="Export PDF" Clicked="OnExportPdfClicked"
+                                    BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="10" HeightRequest="42" WidthRequest="140" />
+                            <Button x:Name="ExcelButton" Text="Export Excel" Clicked="OnExportExcelClicked"
+                                    BackgroundColor="Transparent" TextColor="{StaticResource Primary}" BorderColor="{StaticResource Primary}" BorderWidth="1"
+                                    CornerRadius="10" HeightRequest="42" WidthRequest="140" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Label x:Name="StatusLabel" FontSize="12" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

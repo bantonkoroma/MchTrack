@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="MchTrack.Api/MchTrack.Api.csproj" />
+  <Project Path="MchTrack.Mobile/MchTrack.Mobile.csproj" Id="7ce334c4-322d-4cfe-ab87-65bdacd2fe2c">
+    <Deploy />
+  </Project>
+  <Project Path="MchTrack.Tests/MchTrack.Tests.csproj" Id="0f958d07-06cc-4f52-91e8-bd05173a6a14" />
+</Solution>

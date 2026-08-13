@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             x:Class="MchTrack.Mobile.RecordAncVisitPage"
+             Title="Record ANC Visit"
+             BackgroundColor="{StaticResource SurfaceLight}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label x:Name="MotherNameLabel" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+
+            <!-- Live risk panel -->
+            <Frame x:Name="RiskPanel" Padding="16" CornerRadius="16" HasShadow="True" BorderColor="Transparent"
+                   BackgroundColor="{StaticResource CardBackground}" IsVisible="False">
+                <VerticalStackLayout Spacing="6">
+                    <Label x:Name="RiskLevelLabel" FontSize="17" FontAttributes="Bold" TextColor="White" />
+                    <Label x:Name="RiskReasonsLabel" FontSize="12" TextColor="White" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="20" CornerRadius="16" BackgroundColor="{StaticResource CardBackground}" HasShadow="True" BorderColor="{StaticResource PrimaryLight}">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Visit Details" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Visit Date" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <DatePicker x:Name="VisitDatePicker" MaximumDate="{x:Static sys:DateTime.Today}" TextColor="{StaticResource TextDark}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Weight (kg)" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry x:Name="WeightEntry" Placeholder="e.g. 62.5" Keyboard="Numeric"
+                               TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Blood Pressure" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry x:Name="BloodPressureEntry" Placeholder="e.g. 118/76"
+                               TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Haemoglobin (g/dL)" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry x:Name="HaemoglobinEntry" Placeholder="e.g. 11.2" Keyboard="Numeric"
+                               TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Urine Test Result" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry x:Name="UrineTestEntry" Placeholder="e.g. Normal"
+                               TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Presentation" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry x:Name="PresentationEntry" Placeholder="e.g. Cephalic"
+                               TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Danger Signs (leave blank if none)" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry x:Name="DangerSignsEntry" Placeholder="e.g. Severe headache"
+                               TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Treatments Given" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry x:Name="TreatmentsEntry" Placeholder="e.g. Iron supplements"
+                               TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Padding="20" CornerRadius="16" BackgroundColor="{StaticResource CardBackground}" HasShadow="True" BorderColor="{StaticResource PrimaryLight}">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Next Appointment (optional)" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+
+                    <HorizontalStackLayout Spacing="10">
+                        <CheckBox x:Name="HasNextAppointmentCheckBox" CheckedChanged="OnHasNextAppointmentChanged" Color="{StaticResource Primary}" />
+                        <Label Text="Schedule a follow-up visit" VerticalOptions="Center" FontSize="13" TextColor="{StaticResource TextDark}" />
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout x:Name="NextAppointmentSection" Spacing="4" IsVisible="False">
+                        <Label Text="Next Appointment Date" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <DatePicker x:Name="NextAppointmentPicker" TextColor="{StaticResource TextDark}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+
+                        <Label Text="Appointment Time" FontSize="12" TextColor="{StaticResource TextMuted}" Margin="0,8,0,0" />
+                        <TimePicker x:Name="NextAppointmentTimePicker" Time="09:00:00" TextColor="{StaticResource TextDark}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button x:Name="SubmitButton" Text="Save Visit" Clicked="OnSubmitClicked"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="10" HeightRequest="48" />
+
+            <Label x:Name="StatusLabel" FontSize="12" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

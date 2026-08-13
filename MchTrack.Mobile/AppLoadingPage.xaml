@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MchTrack.Mobile.AppLoadingPage"
+             BackgroundColor="{StaticResource SurfaceLight}">
+
+    <Grid>
+
+        <!-- Decorative layered circles, matching the splash screen -->
+        <Ellipse Style="{StaticResource SplashCircleOuter}" WidthRequest="380" HeightRequest="380"
+                 HorizontalOptions="Center" VerticalOptions="Center" TranslationY="-40" />
+        <Ellipse Style="{StaticResource SplashCircleInner}" WidthRequest="260" HeightRequest="260"
+                 HorizontalOptions="Center" VerticalOptions="Center" TranslationY="-40" />
+
+        <VerticalStackLayout VerticalOptions="Center" Spacing="0">
+
+            <Frame Padding="0" CornerRadius="90" WidthRequest="180" HeightRequest="180"
+                   BackgroundColor="White" HasShadow="True" BorderColor="Transparent"
+                   HorizontalOptions="Center" Margin="0,0,0,28">
+                <Image Source="applogo.png" Aspect="AspectFit" Margin="30" />
+            </Frame>
+
+            <Label Text="MCH-Track" FontSize="32" FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}" HorizontalOptions="Center" />
+            <Label Text="Maternal &amp; Child Health Monitoring System" FontSize="12"
+                   TextColor="{StaticResource TextMuted}" HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" Margin="0,4,0,30" />
+
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Ellipse x:Name="Dot1" WidthRequest="8" HeightRequest="8" Fill="{StaticResource Primary}" />
+                <Ellipse x:Name="Dot2" WidthRequest="8" HeightRequest="8" Fill="{StaticResource PrimarySoft}" />
+                <Ellipse x:Name="Dot3" WidthRequest="8" HeightRequest="8" Fill="{StaticResource PrimarySoft}" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

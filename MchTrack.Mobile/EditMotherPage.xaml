@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             x:Class="MchTrack.Mobile.EditMotherPage"
+             Title="Edit Mother"
+             BackgroundColor="{StaticResource SurfaceLight}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Frame Padding="20" CornerRadius="16" BackgroundColor="{StaticResource CardBackground}" HasShadow="True" BorderColor="{StaticResource PrimaryLight}">
+                <VerticalStackLayout Spacing="14">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Full Name" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry x:Name="FullNameEntry" TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Phone Number" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Entry x:Name="PhoneEntry" Keyboard="Telephone" TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Date of Birth" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <DatePicker x:Name="DobPicker" MaximumDate="{x:Static sys:DateTime.Today}" TextColor="{StaticResource TextDark}" />
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Village" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Grid>
+                            <Label x:Name="VillageDisplayLabel" Text="Select village" TextColor="{StaticResource TextMuted}" FontSize="14" VerticalOptions="Center" />
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnVillageFieldTapped" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                        <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button x:Name="SaveButton" Text="Save Changes" Clicked="OnSaveClicked"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="10" HeightRequest="48" />
+
+            <Label x:Name="StatusLabel" FontSize="12" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

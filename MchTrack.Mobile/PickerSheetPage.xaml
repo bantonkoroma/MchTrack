@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MchTrack.Mobile.PickerSheetPage"
+             BackgroundColor="Transparent">
+
+    <Grid x:Name="BackdropGrid" BackgroundColor="#60000000">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnBackdropTapped" />
+        </Grid.GestureRecognizers>
+
+        <Frame x:Name="SheetFrame" CornerRadius="20" Padding="0" BackgroundColor="{StaticResource CardBackground}"
+               HasShadow="True" BorderColor="Transparent" VerticalOptions="End" Margin="0"
+               MaximumHeightRequest="480">
+            <VerticalStackLayout Spacing="0">
+
+                <VerticalStackLayout Padding="20,18,20,10" Spacing="10">
+                    <BoxView HeightRequest="4" WidthRequest="40" CornerRadius="2"
+                             BackgroundColor="#E5E7EB" HorizontalOptions="Center" />
+                    <Label x:Name="TitleLabel" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                    <Entry x:Name="SearchEntry" x:FieldModifier="public" Placeholder="Search..."
+                           IsVisible="False" TextColor="{StaticResource TextDark}"
+                           PlaceholderColor="{StaticResource TextMuted}" TextChanged="OnSearchTextChanged" />
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="1" BackgroundColor="#F0F0F0" />
+
+                <CollectionView x:Name="OptionsCollectionView" Margin="0,4,0,4" MaximumHeightRequest="360"
+                                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="20,14" ColumnDefinitions="*,Auto">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnOptionTapped" />
+                                </Grid.GestureRecognizers>
+                                <Label Grid.Column="0" Text="{Binding DisplayText}" FontSize="14"
+                                       TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="&#10003;" FontSize="16" TextColor="{StaticResource Primary}"
+                                       IsVisible="{Binding IsSelected}" VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <Label Text="No options available." FontSize="13" TextColor="{StaticResource TextMuted}"
+                               Padding="20" HorizontalOptions="Center" />
+                    </CollectionView.EmptyView>
+                </CollectionView>
+
+                <BoxView HeightRequest="8" BackgroundColor="Transparent" />
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+
+</ContentPage>

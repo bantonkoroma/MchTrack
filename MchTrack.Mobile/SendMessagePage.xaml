@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MchTrack.Mobile.SendMessagePage"
+             Title="Send Message"
+             BackgroundColor="{StaticResource SurfaceLight}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Send an immediate SMS. Messages are automatically checked for clinical content before sending."
+                   FontSize="12" TextColor="{StaticResource TextMuted}" />
+
+            <Frame Padding="4" CornerRadius="12" BackgroundColor="{StaticResource CardBackground}" HasShadow="True" BorderColor="{StaticResource PrimaryLight}">
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
+                    <Button x:Name="TabMotherButton" Text="Mother" Clicked="OnTabMotherClicked"
+                            BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="8" FontSize="11"
+                            Padding="0" MinimumWidthRequest="0" HeightRequest="40"
+                            LineBreakMode="NoWrap" Grid.Column="0" />
+                    <Button x:Name="TabNumberButton" Text="Number" Clicked="OnTabNumberClicked"
+                            BackgroundColor="Transparent" TextColor="{StaticResource TextMuted}" CornerRadius="8" FontSize="11"
+                            Padding="0" MinimumWidthRequest="0" HeightRequest="40"
+                            LineBreakMode="NoWrap" Grid.Column="1" />
+                    <Button x:Name="TabVillageButton" Text="Village" Clicked="OnTabVillageClicked"
+                            BackgroundColor="Transparent" TextColor="{StaticResource TextMuted}" CornerRadius="8" FontSize="11"
+                            Padding="0" MinimumWidthRequest="0" HeightRequest="40"
+                            LineBreakMode="NoWrap" Grid.Column="2" />
+                </Grid>
+            </Frame>
+
+            <!-- Mother target -->
+            <VerticalStackLayout x:Name="MotherSection" Spacing="6">
+
+                <Label Text="Recipient" FontSize="12" TextColor="{StaticResource TextMuted}" />
+
+                <!-- Search box, shown until a mother is selected -->
+                <VerticalStackLayout x:Name="MotherSearchBox" Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Entry Grid.Column="0" x:Name="MotherSearchEntry" Placeholder="Type a name or patient code, then press search"
+                               Completed="OnMotherSearchCompleted"
+                               TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+                        <ActivityIndicator Grid.Column="1" x:Name="MotherSearchLoadingIndicator" IsRunning="False"
+                                            Color="{StaticResource Primary}" WidthRequest="22" Margin="8,0,0,0" />
+                    </Grid>
+
+                    <Label x:Name="MotherSearchHintLabel" Text="Search for the mother by name or patient code."
+                           FontSize="11" TextColor="{StaticResource TextMuted}" />
+
+                    <CollectionView x:Name="MotherResultsCollectionView" HeightRequest="160" IsVisible="False">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame Padding="10" Margin="0,0,0,6" CornerRadius="10" HasShadow="False" BorderColor="{StaticResource PrimaryLight}">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnMotherResultTapped" />
+                                    </Frame.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="1">
+                                        <Label Text="{Binding FullName}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                                        <Label FontSize="11" TextColor="{StaticResource TextMuted}">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding PatientCode}" />
+                                                    <Span Text="  •  " />
+                                                    <Span Text="{Binding VillageName}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Selected mother card, shown after picking one -->
+                <Frame x:Name="SelectedMotherCard" Padding="12" CornerRadius="10" HasShadow="False"
+                       BackgroundColor="{StaticResource PrimaryLight}" BorderColor="Transparent" IsVisible="False">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="1">
+                            <Label x:Name="SelectedMotherNameLabel" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                            <Label x:Name="SelectedMotherDetailLabel" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="Change" FontSize="12" TextColor="{StaticResource Primary}" FontAttributes="Bold" VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnChangeMotherTapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+
+            <!-- Phone number target -->
+            <VerticalStackLayout x:Name="NumberSection" Spacing="4" IsVisible="False">
+                <Label Text="Phone Number" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                <Entry x:Name="PhoneNumberEntry" Placeholder="+232 76 123456" Keyboard="Telephone"
+                       TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+
+            <!-- Village target -->
+            <VerticalStackLayout x:Name="VillageSection" Spacing="4" IsVisible="False">
+                <Label Text="Village" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                <Picker x:Name="VillagePicker" Title="Select village" ItemDisplayBinding="{Binding Name}"
+                        TextColor="{StaticResource TextDark}" TitleColor="{StaticResource TextMuted}" />
+                <Label Text="This will send to every mother registered in the selected village." FontSize="11" TextColor="{StaticResource Accent}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Message" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                <Editor x:Name="MessageEditor" HeightRequest="100" AutoSize="TextChanges"
+                        TextColor="{StaticResource TextDark}" PlaceholderColor="{StaticResource TextMuted}"
+                        Placeholder="Type your message here..." />
+            </VerticalStackLayout>
+
+            <Button x:Name="SendButton" Text="Send Now" Clicked="OnSendClicked"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="10" HeightRequest="48" />
+
+            <Label x:Name="StatusLabel" FontSize="12" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

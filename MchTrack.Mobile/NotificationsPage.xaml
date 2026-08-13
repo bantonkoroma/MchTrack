@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MchTrack.Mobile.NotificationsPage"
+             Title="Notifications"
+             BackgroundColor="{StaticResource SurfaceLight}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid Grid.Row="0" Padding="16,12" ColumnDefinitions="*,Auto">
+            <Label Grid.Column="0" x:Name="SummaryLabel" FontSize="13" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+            <Label Grid.Column="1" x:Name="MarkAllReadLabel" Text="Mark all read" FontSize="12" FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}" VerticalOptions="Center" IsVisible="False">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMarkAllReadTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+        <RefreshView Grid.Row="1" x:Name="RefreshViewControl" Refreshing="OnRefreshing">
+            <CollectionView x:Name="NotificationsCollectionView" Margin="16,0,16,16">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="30" Spacing="10">
+                        <ActivityIndicator x:Name="LoadingIndicator" IsRunning="True" Color="{StaticResource Primary}" />
+                        <Label x:Name="EmptyIconLabel" Text="&#128276;" FontSize="40" HorizontalOptions="Center" IsVisible="False" />
+                        <Label x:Name="EmptyStateLabel" Text="" TextColor="{StaticResource TextMuted}"
+                               FontSize="13" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Mark Read" BackgroundColor="#27AE60" Invoked="OnSwipeMarkReadInvoked" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Frame Padding="12" Margin="0,0,0,10" CornerRadius="14" HasShadow="True" BorderColor="Transparent">
+                                <Frame.Triggers>
+                                    <DataTrigger TargetType="Frame" Binding="{Binding IsRead}" Value="False">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource PrimaryLight}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Frame" Binding="{Binding IsRead}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}" />
+                                    </DataTrigger>
+                                </Frame.Triggers>
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnNotificationTapped" />
+                                </Frame.GestureRecognizers>
+
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Frame Grid.Column="0" Style="{StaticResource NotificationIconBadge}"
+                                           BackgroundColor="{Binding IconBackgroundColor}" VerticalOptions="Start">
+                                        <Label Text="{Binding Icon}" FontSize="16" TextColor="White"
+                                               HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Frame>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                        <Label Text="{Binding Message}" FontSize="13" TextColor="{StaticResource TextDark}"
+                                               LineBreakMode="WordWrap" />
+                                        <Label Text="{Binding RelativeTime}" FontSize="10" TextColor="{StaticResource TextMuted}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

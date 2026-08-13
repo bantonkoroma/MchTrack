@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             x:Class="MchTrack.Mobile.RegisterMotherPage"
+             BackgroundColor="{StaticResource SurfaceLight}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,50,20,10" ColumnDefinitions="Auto,*,Auto">
+            <Label Grid.Column="0" Text="&#8592;" FontSize="22" TextColor="{StaticResource TextDark}" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackArrowTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="1">
+                <Label Text="Register Mother" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextDark}" HorizontalOptions="Center" />
+                <Label x:Name="StepLabel" FontSize="11" TextColor="{StaticResource Primary}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            <Label Grid.Column="2" Text="&#8942;" FontSize="20" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Progress dots -->
+        <Grid Grid.Row="1" Padding="20,4,20,16" ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+            <BoxView Grid.Column="0" x:Name="Step1Dot" Style="{StaticResource WizardStepDot}" />
+            <BoxView Grid.Column="1" x:Name="Step2Dot" Style="{StaticResource WizardStepDot}" />
+            <BoxView Grid.Column="2" x:Name="Step3Dot" Style="{StaticResource WizardStepDot}" />
+            <BoxView Grid.Column="3" x:Name="Step4Dot" Style="{StaticResource WizardStepDot}" />
+        </Grid>
+
+        <!-- Step content -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="20,0,20,20" Spacing="16">
+
+                <!-- Step 1: Personal Info -->
+                <VerticalStackLayout x:Name="Step1Panel" Spacing="16" IsVisible="True">
+                    <Label Text="Personal Information" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Full Name" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Frame Style="{StaticResource WizardFieldFrame}">
+                            <Entry x:Name="FullNameEntry" Placeholder="e.g. Mariama Kamara" TextColor="{StaticResource TextDark}"
+                                   PlaceholderColor="{StaticResource TextMuted}" BackgroundColor="Transparent" />
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Date of Birth" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Frame Style="{StaticResource WizardFieldFrame}">
+                            <DatePicker x:Name="DobPicker" MaximumDate="{x:Static sys:DateTime.Today}" TextColor="{StaticResource TextDark}" BackgroundColor="Transparent" />
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Village" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Frame Style="{StaticResource WizardFieldFrame}">
+                            <Grid>
+                                <Label x:Name="VillageDisplayLabel" Text="Select village" TextColor="{StaticResource TextMuted}" FontSize="14" VerticalOptions="Center" />
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnVillageFieldTapped" />
+                                </Grid.GestureRecognizers>
+                            </Grid>
+                        </Frame>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Step 2: Pregnancy Info -->
+                <VerticalStackLayout x:Name="Step2Panel" Spacing="16" IsVisible="False">
+                    <Label Text="Pregnancy Information" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+
+                    <Frame Padding="14" CornerRadius="12" HasShadow="False" BorderColor="{StaticResource PrimaryLight}" BackgroundColor="{StaticResource PrimaryLight}">
+                        <HorizontalStackLayout Spacing="10">
+                            <CheckBox x:Name="HasPregnancyCheckBox" CheckedChanged="OnHasPregnancyChanged" Color="{StaticResource Primary}" />
+                            <Label Text="Register an active pregnancy" VerticalOptions="Center" FontSize="13" TextColor="{StaticResource TextDark}" />
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <VerticalStackLayout x:Name="LmpSection" Spacing="16" IsVisible="False">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Last Menstrual Period" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Frame Style="{StaticResource WizardFieldFrame}">
+                                <DatePicker x:Name="LmpPicker" MaximumDate="{x:Static sys:DateTime.Today}"
+                                            DateSelected="OnLmpDateSelected" TextColor="{StaticResource TextDark}" BackgroundColor="Transparent" />
+                            </Frame>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Expected Delivery Date (calculated)" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Frame Style="{StaticResource WizardFieldFrame}" BackgroundColor="{StaticResource PrimaryLight}">
+                                <Label x:Name="EddPreviewLabel" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            </Frame>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Step 3: Contact Info -->
+                <VerticalStackLayout x:Name="Step3Panel" Spacing="16" IsVisible="False">
+                    <Label Text="Contact Information" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Phone Number" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        <Frame Style="{StaticResource WizardFieldFrame}">
+                            <Entry x:Name="PhoneEntry" Placeholder="+232 76 123456" Keyboard="Telephone" TextColor="{StaticResource TextDark}"
+                                   PlaceholderColor="{StaticResource TextMuted}" BackgroundColor="Transparent" />
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <Label Text="This number will be used for automated SMS reminders and any messages sent from the app." FontSize="11" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+
+                <!-- Step 4: Review -->
+                <VerticalStackLayout x:Name="Step4Panel" Spacing="14" IsVisible="False">
+                    <Label Text="Review &amp; Confirm" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+
+                    <Frame Padding="16" CornerRadius="14" HasShadow="True" BorderColor="Transparent" BackgroundColor="{StaticResource CardBackground}">
+                        <VerticalStackLayout Spacing="10" x:Name="ReviewContainer" />
+                    </Frame>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Footer navigation -->
+        <Grid Grid.Row="3" Padding="20,12,20,20" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button Grid.Column="0" x:Name="BackButton" Text="Back" Clicked="OnBackClicked"
+                    BackgroundColor="Transparent" TextColor="{StaticResource TextDark}"
+                    BorderColor="{StaticResource TextMuted}" BorderWidth="1" CornerRadius="12" HeightRequest="48" />
+            <Button Grid.Column="1" x:Name="ContinueButton" Text="Continue" Clicked="OnContinueClicked"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="12" HeightRequest="48" FontAttributes="Bold" />
+        </Grid>
+
+        <Label x:Name="StatusLabel" Grid.Row="2" FontSize="12" HorizontalOptions="Center" VerticalOptions="End" HorizontalTextAlignment="Center" />
+
+    </Grid>
+
+</ContentPage>

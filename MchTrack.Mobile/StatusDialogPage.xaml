@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MchTrack.Mobile.StatusDialogPage"
+             BackgroundColor="#80000000">
+
+    <Frame CornerRadius="20" Padding="26" BackgroundColor="{StaticResource CardBackground}"
+           HasShadow="True" BorderColor="Transparent" HorizontalOptions="Center" VerticalOptions="Center"
+           WidthRequest="280">
+        <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+            <Frame x:Name="IconFrame" Padding="0" CornerRadius="30" WidthRequest="60" HeightRequest="60"
+                   HasShadow="False" BorderColor="Transparent" HorizontalOptions="Center">
+                <Label x:Name="IconLabel" FontSize="28" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Frame>
+            <Label x:Name="TitleLabel" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextDark}"
+                   HorizontalOptions="Center" />
+            <Label x:Name="MessageLabel" FontSize="13" TextColor="{StaticResource TextMuted}"
+                   HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+            <Button Text="OK" Clicked="OnDismissClicked"
+                    BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="10" HeightRequest="42" WidthRequest="120" />
+        </VerticalStackLayout>
+    </Frame>
+
+</ContentPage>

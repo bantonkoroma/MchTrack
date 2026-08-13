@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MchTrack.Mobile.ChildImmunizationPage"
+             Title="Immunization"
+             BackgroundColor="{StaticResource SurfaceLight}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <Grid Grid.Row="0">
+            <ActivityIndicator x:Name="LoadingIndicator" IsRunning="True" Color="{StaticResource Primary}"
+                                HorizontalOptions="Center" VerticalOptions="Center" />
+
+            <ScrollView x:Name="ContentScrollView" IsVisible="False">
+                <VerticalStackLayout Padding="20" Spacing="20">
+
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="ChildNameLabel" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        <Label x:Name="ChildInfoLabel" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+
+                    <Button x:Name="GrowthButton" Text="Growth Monitoring" Clicked="OnGrowthClicked"
+                            BackgroundColor="Transparent" TextColor="{StaticResource Primary}" BorderColor="{StaticResource Primary}" BorderWidth="1"
+                            CornerRadius="12" HeightRequest="46" />
+
+                    <!-- Timeline -->
+                    <Grid x:Name="TimelineGrid" ColumnDefinitions="Auto,*" RowSpacing="0" ColumnSpacing="14" />
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <Button Grid.Row="1" x:Name="AddRecordButton" Text="Add Immunization Record" Clicked="OnAddRecordClicked"
+                BackgroundColor="{StaticResource Primary}" TextColor="White" CornerRadius="0" HeightRequest="56"
+                FontAttributes="Bold" IsVisible="False" />
+
+    </Grid>
+
+</ContentPage>

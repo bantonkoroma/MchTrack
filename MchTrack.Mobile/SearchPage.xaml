@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MchTrack.Mobile.SearchPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource SurfaceLight}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Custom header -->
+        <Grid Grid.Row="0" Padding="16,50,16,16" ColumnDefinitions="Auto,*" BackgroundColor="{StaticResource Primary}" ColumnSpacing="14">
+            <Label Grid.Column="0" Text="&#8592;" FontSize="22" TextColor="White" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackArrowTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Grid.Column="1" Text="Mothers" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Search bar -->
+        <Grid Grid.Row="1" Padding="16,14,16,0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Frame Grid.Column="0" Padding="12,0" CornerRadius="14" BackgroundColor="{StaticResource CardBackground}"
+                   HasShadow="True" BorderColor="Transparent" HeightRequest="46">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Label Grid.Column="0" Text="&#128269;" FontSize="14" VerticalOptions="Center" Margin="0,0,8,0" />
+                    <Entry Grid.Column="1" x:Name="SearchEntry" Placeholder="Search by name, ID or phone"
+                           Completed="OnSearchCompleted" TextColor="{StaticResource TextDark}"
+                           PlaceholderColor="{StaticResource TextMuted}" BackgroundColor="Transparent" />
+                    <ActivityIndicator Grid.Column="2" x:Name="SearchLoadingIndicator" IsRunning="False"
+                                        Color="{StaticResource Primary}" WidthRequest="20" />
+                </Grid>
+            </Frame>
+
+            <Frame Grid.Column="1" Padding="0" CornerRadius="14" WidthRequest="46" HeightRequest="46"
+                   BackgroundColor="{StaticResource Primary}" HasShadow="True" BorderColor="Transparent">
+                <Label Text="&#9881;" FontSize="18" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Frame>
+        </Grid>
+
+        <!-- Filter chips -->
+        <ScrollView Grid.Row="2" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="16,14,16,0">
+            <HorizontalStackLayout Spacing="8">
+                <Frame x:Name="FilterAllChip" Style="{StaticResource FilterChipActive}">
+                    <Label Text="All" FontSize="12" FontAttributes="Bold" TextColor="White" />
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFilterAllTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+                <Frame x:Name="FilterPregnantChip" Style="{StaticResource FilterChipInactive}">
+                    <Label Text="Pregnant" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFilterPregnantTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+                <Frame x:Name="FilterHighRiskChip" Style="{StaticResource FilterChipInactive}">
+                    <Label Text="High Risk" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" />
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFilterHighRiskTapped" />
+                    </Frame.GestureRecognizers>
+                </Frame>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Results -->
+        <CollectionView Grid.Row="3" x:Name="ResultsCollectionView" Margin="16,14,16,0">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="20">
+                    <Label x:Name="EmptyStateLabel" Text="Search for a mother by name, phone, patient ID, or village."
+                           TextColor="{StaticResource TextMuted}" FontSize="13" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="12" Margin="0,0,0,10" CornerRadius="16" BackgroundColor="{StaticResource CardBackground}"
+                           HasShadow="True" BorderColor="Transparent">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnResultTapped" />
+                        </Frame.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+
+                            <Frame Grid.Column="0" Padding="0" CornerRadius="24" WidthRequest="48" HeightRequest="48"
+                                   BackgroundColor="{StaticResource PrimaryLight}" HasShadow="False" BorderColor="Transparent"
+                                   VerticalOptions="Center">
+                                <Label Text="{Binding InitialLetter}" FontSize="17" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Frame>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding FullName}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                                <Label Text="{Binding PatientCode}" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                                <Label Text="{Binding VillageName}" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center" HorizontalOptions="End">
+                                <Frame Padding="8,3" CornerRadius="10" HasShadow="False" BorderColor="Transparent"
+                                       BackgroundColor="{Binding RiskLevel, Converter={StaticResource RiskColorConverter}}">
+                                    <Label Text="{Binding RiskLevel}" FontSize="9" TextColor="White" FontAttributes="Bold" />
+                                </Frame>
+                                <Label Text="&#8250;" FontSize="20" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
